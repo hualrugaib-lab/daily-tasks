@@ -1,13 +1,15 @@
-/* Service Worker — المهام اليومية (الإصدار 2.0.0+fc128ee3)
+/* Service Worker — المهام اليومية (الإصدار 2.0.0+1f78a618)
    يحفظ هيكل التطبيق ليعمل دون اتصال، ويعرض الإشعارات الفورية القادمة من دوال الخادم. */
-const VERSION = '2.0.0+fc128ee3';
+const VERSION = '2.0.0+1f78a618';
 const SHELL = 'dt-shell-' + VERSION;
 const RUNTIME = 'dt-runtime-v1';
-const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const SHELL_FILES = ['./', './index.html'];
+const EXTRA_FILES = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const CDN = /^(www\.gstatic\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.sheetjs\.com)$/;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  // الهيكل إلزامي، والأيقونات اختيارية: غياب أيقونة لا يمنع العمل دون اتصال
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES).then(() => Promise.all(EXTRA_FILES.map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -39,7 +41,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { const p = e.data ? e.data.json() : {}; d = p.data || p.notification || p; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'المهام اليومية', {
-    body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', dir: 'rtl', lang: 'ar', tag: d.tag || undefined, data: { url: d.url || './' }
+    body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', dir: 'rtl', lang: 'ar', tag: d.tag || undefined, data: { url: d.url || './' }
   }));
 });
 self.addEventListener('notificationclick', e => {
