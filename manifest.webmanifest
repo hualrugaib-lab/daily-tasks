@@ -1,0 +1,24 @@
+{
+  "name": "المهام اليومية",
+  "short_name": "المهام",
+  "description": "متابعة مهام الفريق اليومية وتوزيعها وقياس إنجازها",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F6F8",
+  "theme_color": "#5755DB",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "يومي", "short_name": "يومي", "url": "./#view=myday", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "مهمة جديدة", "short_name": "مهمة", "url": "./#new", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
